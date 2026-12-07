@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "n = 2 and k = 1 are included. n = 0, n = 1 and k = 0 are outside the source range.",
+      "clause": "range",
+      "conclusion": "The displayed inequality is asserted for each admissible pair.",
+      "definitions": "The qualifying integers are in bijection with the qualifying naturals. The inequality variables are later embedded into ℝ.",
+      "dependencies": "Lean's ℕ order and universal quantification.",
+      "hypotheses": "Exactly 2 ≤ n and 1 ≤ k. No coprimality, primality, factor-count, or growth hypothesis is imposed on n.",
+      "nonvacuity": "n = 2, k = 1 meets both inequalities.",
+      "quantifiers": "Section 2, Conjecture 4: “For every integers k\\geq 1 and n\\geq 2, we have”. Both choices are universal and independent. The order of nested universal implications gives the same pairs.",
+      "scope_and_credit": "Dimitrov, arXiv:2606.12484v1 §2, Conjecture 4. Section 5 proves Theorem 3 for the k = 1 specialization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "φ(2) = 1, so the base at the smallest n is positive.",
+      "clause": "totient",
+      "conclusion": "Every occurrence of φ(n) uses the real cast of this natural value before further arithmetic.",
+      "definitions": "Section 1 calls φ “the number of integers up to n that are relatively prime to n” and gives \\varphi(n)=\\prod_{i=1}^{k}p_{i}^{a_{i}-1}(p_{i}-1)\\,,\\hskip 20.00003pt\\varphi(1)=1\\,. Mathlib counts the coprimes in range n. For n ≥ 2, 0 and n are both noncoprime to n, so its count equals that on the positive integers through n.",
+      "dependencies": "Mathlib Nat.totient and the standard ℕ-to-ℝ coercion.",
+      "hypotheses": "n ≥ 2 suffices for the range comparison.",
+      "nonvacuity": "1 is coprime to every n and is counted for n ≥ 2, giving a > 0.",
+      "quantifiers": "The value is computed at every n from the outer universal quantifier and is independent of k.",
+      "scope_and_credit": "The function is the one in Dimitrov §1, used in all six cyclized terms of Conjecture 4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 2 the radical is 2 and ψ(2) = 3. Repeated primes contribute through n divided by its radical, so composite prime powers retain their multiplicities.",
+      "clause": "dedekind-psi",
+      "conclusion": "Natural division is exact in the definition and b is then cast into ℝ before powers and sums.",
+      "definitions": "Section 1 says “We also consider the Dedekind psi function, defined multiplicatively by” and displays \\psi(n)=\\prod_{i=1}^{k}p_{i}^{a_{i}-1}(p_{i}+1)\\,,\\hskip 20.00003pt\\psi(1)=1.. Writing n as ∏ pᵃ, the radical divides n exactly and n/rad(n) = ∏ pᵃ⁻¹. Multiplication by ∏ (p+1) reproduces the displayed definition.",
+      "dependencies": "Mathlib Nat.primeFactors, Finset.prod and natural division. The exact product identity follows from unique factorization and needs no upstream import in the target.",
+      "hypotheses": "n ≥ 2 gives n ≠ 0, every exponent of a prime in n.primeFactors is positive, and each selected prime is positive.",
+      "nonvacuity": "The radical is positive and divides positive n, so its quotient is positive. Each p+1 is positive as well.",
+      "quantifiers": "The finite products range over each distinct prime divisor of n once, for any allowed n and k.",
+      "scope_and_credit": "Dimitrov §1 defines this function for the full range of Conjecture 4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "σ(2) = 3. The parameter 1 selects the first-power divisor sum even when the conjecture exponent k is greater than 1.",
+      "clause": "divisor-sum",
+      "conclusion": "Its natural value is cast into ℝ, giving the source σ(n) in all three cyclic factors.",
+      "definitions": "Section 1 says “Finally, let” σ(n) “denote the sum-of-divisors function. Its explicit form is given by” \\sigma(n)=\\prod_{i=1}^{k}\\frac{p_{i}^{a_{i}+1}-1}{p_{i}-1}\\,,\\hskip 20.00003pt\\sigma(1)=1\\,. Mathlib's sigma at exponent 1 sums each positive divisor to the first power. The geometric series for each prime power gives the same Euler product.",
+      "dependencies": "Mathlib ArithmeticFunction.sigma_one_apply and the ℕ-to-ℝ coercion.",
+      "hypotheses": "n ≥ 2 ensures the usual positive-divisor finset of a nonzero natural.",
+      "nonvacuity": "The positive divisor 1 contributes 1 and every other summand is nonnegative.",
+      "quantifiers": "The positive divisors of every allowed n enter with no restriction on k.",
+      "scope_and_credit": "Dimitrov §1 defines this function before the Conjecture 4 display.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 1 these are the three terms of Theorem 3. At k > 1 the placement of powers preserves the specific Conjecture 4 pattern.",
+      "clause": "cyclic-terms",
+      "conclusion": "The power k applies to the outer individual function value in each term. Each inner sum has unpowered summands.",
+      "definitions": "The first factor in the original display is \\displaystyle\\Big(\\varphi^{k}(n)\\big(\\psi(n)+\\sigma(n)\\big)+\\psi^{k}(n)\\big(\\varphi(n)+\\sigma(n)\\big)+\\sigma^{k}(n)\\big(\\varphi(n)+\\psi(n)\\big)\\Big). Each shorthand x, y, z gives its corresponding term, in that order.",
+      "dependencies": "Real addition and multiplication with natural powers, after the casts of the arithmetic function values.",
+      "hypotheses": "The sole input restrictions remain n ≥ 2 and k ≥ 1. All results of the three arithmetic functions are positive there.",
+      "nonvacuity": "Each real product is positive because its power base and both addends are positive.",
+      "quantifiers": "x, y, z are defined for every allowed n and k and are fully determined by them.",
+      "scope_and_credit": "Dimitrov §2, Conjecture 4, first factor.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 2, x = 6 and y = z = 4·3^k. The left-hand side evaluates to 5 + 2(r + 1/r) with r = 2·3^(k−1).",
+      "clause": "reciprocal-product",
+      "conclusion": "The product of the two sums is on the greater-than-or-equal side. Equality is permitted.",
+      "definitions": "The source second factor is \\displaystyle\\times\\left(\\frac{1}{\\varphi^{k}(n)\\big(\\psi(n)+\\sigma(n)\\big)}+\\frac{1}{\\psi^{k}(n)\\big(\\varphi(n)+\\sigma(n)\\big)}+\\frac{1}{\\sigma^{k}(n)\\big(\\varphi(n)+\\psi(n)\\big)}\\right). It takes one reciprocal of each entire cyclic term. Multiplication by the first sum reproduces the source left-hand side.",
+      "dependencies": "Real field division, multiplication and order.",
+      "hypotheses": "x, y and z are positive on the stated domain, and every division in the displayed inequality takes place in ℝ.",
+      "nonvacuity": "The three reciprocals have nonzero denominators everywhere on the quantified domain.",
+      "quantifiers": "The inequality is under both universal quantifiers.",
+      "scope_and_credit": "Dimitrov §2, Conjecture 4, second factor and inequality direction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 1, the exponents k−1 and 2k−2 are zero and the fraction becomes (9n²−9n+2)/(n(n−1)), Theorem 3 (3). At n = 2 it is 5 + 4·3^(k−1) + 1/3^(k−1), equal to the left-hand side for all admitted k.",
+      "clause": "right-hand-bound",
+      "conclusion": "The numerator coefficients 5, 2, 2 and their factors match in order. The denominator is exactly N(N+1)^(k−1)(N−1)^k. This quotient is the lower bound.",
+      "definitions": "The original comparison and fraction are \\displaystyle\\geq\\frac{5n(n+1)^{k-1}(n-1)^{k}+2(n-1)^{2k}+2n^{2}(n+1)^{2k-2}}{n(n+1)^{k-1}(n-1)^{k}}\\,. N is n cast to ℝ. The base difference N−1 is real, and all the exponent expressions are natural.",
+      "dependencies": "Standard natural exponentiation on ℝ, field operations and order.",
+      "hypotheses": "n ≥ 2 gives N > 0, N+1 > 0 and N−1 > 0. k ≥ 1 gives nonnegative k−1 and 2k−2, so the Lean natural subtractions equal the source integer exponents.",
+      "nonvacuity": "Every denominator factor remains positive, including at n = 2 or k = 1.",
+      "quantifiers": "The bound is a function of each allowed pair n and k.",
+      "scope_and_credit": "Dimitrov §2, Conjecture 4, complete right-hand side. Theorem 3 supports the k = 1 boundary.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "N = 2 makes the base N−1 equal to 1, so no issue arises even with zero exponents of N+1 at k = 1.",
+      "clause": "real-argument",
+      "conclusion": "The real comparison evaluates the same rational numbers as the paper for natural n and k. The exact separate natural quotient in ψ uses no rounding.",
+      "definitions": "The integer n in the original's rational expression is embedded in ℝ exactly. The left-hand components x, y, z are likewise already real.",
+      "dependencies": "Mathlib natural casts into the real ordered field.",
+      "hypotheses": "n ≥ 2 gives N − 1 ≥ 1. All input bases in the reciprocal product and on the right are nonzero.",
+      "nonvacuity": "Both sides are defined on the full stated range and give 10 at n = 2, k = 1.",
+      "quantifiers": "N is the same quantified n in every right-hand-side factor and is independent of k.",
+      "scope_and_credit": "Matches the intended reading of the fractions in Dimitrov §2.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ab757f8c5ba69571814cba0fbbebebc8c4793324215b15a3ee902f7c65e91d6b",
+  "repository": "lean4human/L4H-20261207-222136-A1EF-DimitrovUnpoweredInnerSumsConjecture4",
+  "reviewer_operation": "site-review-GpIkZv_72teLAVMtwVZACpR_9fKlpz7vtMwrwZD17oY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed arXiv §2 Conjecture 4 consists of one universally quantified display, with definitions in §1. The range clause accounts for both quantifiers and lower endpoints. The definition clauses account for φ, ψ, σ and the real reading of n. The remaining clauses account for all three cyclic summands, the full second factor, the comparison, the three numerator terms and the whole denominator. Section 5 of this version proves the k = 1 statement of Theorem 3. The general k claim remains posed as Conjecture 4 in this version. No other clauses are present in its numbered block.",
+  "source_digest": "c24ce39f5fa3b873f838c19504570cdeb814dcd8134824e392a74da7cadadde1",
+  "target_id": "proposition"
+}
