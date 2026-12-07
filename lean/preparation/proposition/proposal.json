@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every pair of integers n ≥ 2 and k ≥ 1",
+      "id": "range",
+      "lean_fragment": "∀ n : ℕ, 2 ≤ n → ∀ k : ℕ, 1 ≤ k →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "φ is Euler’s totient",
+      "id": "totient",
+      "lean_fragment": "let a : ℝ := Nat.totient n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "ψ is Dedekind’s function ψ(n) = (n / ∏_{p|n} p) ∏_{p|n}(p+1) over distinct prime divisors p",
+      "id": "dedekind-psi",
+      "lean_fragment": "let psi : ℕ := n / n.primeFactors.prod (fun p => p) * n.primeFactors.prod (fun p => p + 1)\n  let a : ℝ := Nat.totient n\n  let b : ℝ := psi",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "σ is the sum of the positive divisors",
+      "id": "divisor-sum",
+      "lean_fragment": "let c : ℝ := ArithmeticFunction.sigma 1 n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let x = a^k · (b + c), y = b^k · (a + c), and z = c^k · (a + b).",
+      "id": "cyclic-terms",
+      "lean_fragment": "let x : ℝ := a ^ k * (b + c)\n  let y : ℝ := b ^ k * (a + c)\n  let z : ℝ := c ^ k * (a + b)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "(x + y + z) · (1 / x + 1 / y + 1 / z) ≥",
+      "id": "reciprocal-product",
+      "lean_fragment": "(x + y + z) * (1 / x + 1 / y + 1 / z) ≥",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "(5 · n · (n + 1)^(k - 1) · (n - 1)^k + 2 · (n - 1)^(2 · k) + 2 · n^2 · (n + 1)^(2 · k - 2)) / (n · (n + 1)^(k - 1) · (n - 1)^k).",
+      "id": "right-hand-bound",
+      "lean_fragment": "(5 * N * (N + 1) ^ (k - 1) * (N - 1) ^ k + 2 * (N - 1) ^ (2 * k) + 2 * N ^ 2 * (N + 1) ^ (2 * k - 2)) / (N * (N + 1) ^ (k - 1) * (N - 1) ^ k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "All division in the inequality is real division.",
+      "id": "real-argument",
+      "lean_fragment": "let N : ℝ := n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-eb3a930c998f8ac68e6b909891b0287b66877a51",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition encodes the full pair of quantifiers, the arithmetic functions, the three terms and the explicit rational lower bound of Conjecture 4.",
+      "credit": "S. I. Dimitrov posed Conjecture 4 in arXiv:2606.12484v1 and proved k = 1 in Theorem 3. TrureTuring’s result4 is a later formal proof. Its analytical inequality credits the Apache-2.0 development directed by Michael Mazur with substantive OpenAI Codex generation.",
+      "motivation": "Dimitrov’s Theorem 3 bounds a sum of three cyclic arithmetic-function terms multiplied by the sum of their reciprocals. Conjecture 4 asks for an exponent-dependent bound for all positive integer k, with the powers on the individual outer factors.",
+      "statement": "For every pair of integers n ≥ 2 and k ≥ 1, set a = φ(n), b = ψ(n), and c = σ(n). Let x = a^k · (b + c), y = b^k · (a + c), and z = c^k · (a + b). Then (x + y + z) · (1 / x + 1 / y + 1 / z) ≥ (5 · n · (n + 1)^(k - 1) · (n - 1)^k + 2 · (n - 1)^(2 · k) + 2 · n^2 · (n + 1)^(2 · k - 2)) / (n · (n + 1)^(k - 1) · (n - 1)^k).",
+      "title": "Dimitrov’s Conjecture 4 on reciprocal sums with unpowered inner sums"
+    },
+    "zh": {
+      "contribution": "Lean 题面保留猜想 4 的两重全称量词、三个算术函数、循环项和显式分式下界。",
+      "credit": "S. I. Dimitrov 在 arXiv:2606.12484v1 中提出猜想 4，并在定理 3 中证明 k = 1 的情形。TrureTuring 的 result4 是后续形式化证明。其中的分析不等式引用了由 Michael Mazur 主导且有 OpenAI Codex 实质参与生成的 Apache-2.0 开发成果。",
+      "motivation": "Dimitrov 的定理 3 给出三个循环项之和与其倒数之和的乘积的下界。猜想 4 要求对每个正整数 k 给出随指数变化的下界，幂作用于各项外层的单个函数值。",
+      "statement": "对任意整数 n ≥ 2、k ≥ 1，令 a = φ(n)、b = ψ(n)、c = σ(n)。取 x = a^k · (b + c)、y = b^k · (a + c)、z = c^k · (a + b)。 则 (x + y + z) · (1 / x + 1 / y + 1 / z) ≥ (5 · n · (n + 1)^(k - 1) · (n - 1)^k + 2 · (n - 1)^(2 · k) + 2 · n^2 · (n + 1)^(2 · k - 2)) / (n · (n + 1)^(k - 1) · (n - 1)^k)。",
+      "title": "Dimitrov 关于内层和不取幂时的倒数和乘积的猜想 4"
+    }
+  },
+  "repository": "lean4human/L4H-20261207-222136-A1EF-DimitrovUnpoweredInnerSumsConjecture4",
+  "review_scope": {
+    "boundary_cases": "Both lower endpoints are included. k = 1 yields the exact Theorem 3 bound. For n = 2, φ = 1 and ψ = σ = 3, and the two sides agree for all k ≥ 1. The exponents k−1 and 2k−2 are nonnegative throughout.",
+    "correspondence": {
+      "conclusion": "The sum of the three unpowered-inner-sum cyclic terms times the sum of their reciprocals is at least the exact source fraction.",
+      "correspondence": "At the frozen commit, both the bilingual portal statement and the README use x, y, z as names for the original three terms. Substitution gives the two original factors. Each of the three numerator summands, the denominator and the comparison sign are preserved in the Lean file.",
+      "definitions": "Section 1 supplies φ, ψ and σ. The frozen target uses Mathlib totient and sigma at exponent 1 and the exact radical-quotient formula for Dedekind psi on positive integers. N, a, b, c are the corresponding real casts.",
+      "hypotheses": "Exactly n ≥ 2 and k ≥ 1 under universal quantification over naturals, covering precisely the integer pairs from the paper.",
+      "reviewer": "site-review-GpIkZv_72teLAVMtwVZACpR_9fKlpz7vtMwrwZD17oY",
+      "scope": "The target is the entirety of Conjecture 4. Theorem 3 covers k = 1, also the k = 1 instance of Conjecture 5. Conjecture 2 places powers on whole pairwise sums. Conjecture 6 compares a sum of cyclic ratios.",
+      "source_statement": "arXiv:2606.12484v1 (10 Jun 2026), §2, Conjecture 4 reads “For every integers k\\geq 1 and n\\geq 2, we have” followed by \\displaystyle\\Big(\\varphi^{k}(n)\\big(\\psi(n)+\\sigma(n)\\big)+\\psi^{k}(n)\\big(\\varphi(n)+\\sigma(n)\\big)+\\sigma^{k}(n)\\big(\\varphi(n)+\\psi(n)\\big)\\Big) \\displaystyle\\times\\left(\\frac{1}{\\varphi^{k}(n)\\big(\\psi(n)+\\sigma(n)\\big)}+\\frac{1}{\\psi^{k}(n)\\big(\\varphi(n)+\\sigma(n)\\big)}+\\frac{1}{\\sigma^{k}(n)\\big(\\varphi(n)+\\psi(n)\\big)}\\right) \\displaystyle\\geq\\frac{5n(n+1)^{k-1}(n-1)^{k}+2(n-1)^{2k}+2n^{2}(n+1)^{2k-2}}{n(n+1)^{k-1}(n-1)^{k}}\\,."
+    },
+    "dependencies": "Target.lean imports Mathlib and uses only the natural prime-factor finset, natural product and exact division, totient, sigma, casts, natural powers and real ordered-field operations.",
+    "domains": "n and k are naturals bounded below by 2 and 1. Arithmetic functions are natural-valued. The displayed proposition uses real bases, powers with natural exponents and real fractions.",
+    "nonvacuity": "The pair (2,1) satisfies the bounds and yields equality at 10. At all admissible pairs the totient counts 1, psi is a product of positive terms and sigma includes 1, so every reciprocal denominator is positive. The right denominator is a product of positive factors as well.",
+    "preparer": "site-publication-eb3a930c998f8ac68e6b909891b0287b66877a51",
+    "reviewer": "site-review-GpIkZv_72teLAVMtwVZACpR_9fKlpz7vtMwrwZD17oY",
+    "source_sha256": "c24ce39f5fa3b873f838c19504570cdeb814dcd8134824e392a74da7cadadde1",
+    "target_digest": "e607da30e67bd16decbe9a6af6fa5826f43de16c005c97815e18e30486d80de5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "S. I. Dimitrov"
+    ],
+    "locator": "arXiv:2606.12484v1, §2, Conjecture 4.",
+    "path": "README.md",
+    "prior_credit": "S. I. Dimitrov proposed Conjecture 4. Theorem 3 gives k = 1. TrureTuring’s DimitrovLowerBoundsC4C5.result4 proves the full range of the original conjecture. Its proof uses the three-term ratio inequality from the Apache-2.0 development directed by Michael Mazur with substantive OpenAI Codex generation.",
+    "revision": "eb3a930c998f8ac68e6b909891b0287b66877a51",
+    "sha256": "c24ce39f5fa3b873f838c19504570cdeb814dcd8134824e392a74da7cadadde1"
+  },
+  "source_digest": "c24ce39f5fa3b873f838c19504570cdeb814dcd8134824e392a74da7cadadde1",
+  "sources": {
+    "README.md": {
+      "sha256": "c24ce39f5fa3b873f838c19504570cdeb814dcd8134824e392a74da7cadadde1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ n : ℕ, 2 ≤ n → ∀ k : ℕ, 1 ≤ k →\n  let psi : ℕ := n / n.primeFactors.prod (fun p => p) * n.primeFactors.prod (fun p => p + 1)\n  let a : ℝ := Nat.totient n\n  let b : ℝ := psi\n  let c : ℝ := ArithmeticFunction.sigma 1 n\n  let N : ℝ := n\n  let x : ℝ := a ^ k * (b + c)\n  let y : ℝ := b ^ k * (a + c)\n  let z : ℝ := c ^ k * (a + b)\n  (x + y + z) * (1 / x + 1 / y + 1 / z) ≥\n    (5 * N * (N + 1) ^ (k - 1) * (N - 1) ^ k + 2 * (N - 1) ^ (2 * k) + 2 * N ^ 2 * (N + 1) ^ (2 * k - 2)) / (N * (N + 1) ^ (k - 1) * (N - 1) ^ k)\n)\n",
+    "state": "preparing",
+    "target_digest": "e607da30e67bd16decbe9a6af6fa5826f43de16c005c97815e18e30486d80de5"
+  },
+  "target_id": "proposition"
+}
